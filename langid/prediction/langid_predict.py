@@ -11,7 +11,9 @@ from transformers import AutoModelForAudioClassification, AutoFeatureExtractor
 import torch
 import torch.nn.functional as F
 import iso639
-from mapping_scripts.global_id_utils import global_id_to_iso639_part3
+from .mapping_scripts.global_id_utils import global_id_to_iso639_part3
+
+_MAPPINGS_DIR = Path(__file__).parent / "mappings"
 
 def create_output_dir(output_dir, model_id):
     """
@@ -42,7 +44,7 @@ def run_prediction(filepath, **kwargs):
     print(f"LOADING DATA: {filepath}")
     audio_array = load_local_data(filepath)
     print("LOADING MAPPING")
-    model_id_to_global_id, _ = load_mappings(Path("mappings"), model_id)
+    model_id_to_global_id, _ = load_mappings(_MAPPINGS_DIR, model_id)
     print("PREDICTING LANGUAGE")
     prediction = predict(model, audio_array, feature_extractor, model_id_to_global_id,
         top_n_predictions)
