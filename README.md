@@ -7,3 +7,6 @@ It is a part of a larger [toolkit](https://github.com/FHS-BAP/Voice-Feature-Extr
 | Name | Description |
 | - |-|
 | **langid** | Evaluate language identification via various models on open-source dataset(s).
+
+## Contributing
+This repo commits to protecting sensitive data (Hugging Face tokens, participant identifiers) via pre-commit hooks. See [SECURITY.md](SECURITY.md) for setup and details before your first commit.
