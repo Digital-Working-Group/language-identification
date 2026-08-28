@@ -2,7 +2,7 @@
 main.py
 Example usage of langid prediction scripts
 """
-from langid_predict import run_prediction
+from langid.prediction import run_prediction
 
 def main():
     """
